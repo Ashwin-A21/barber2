@@ -1,15 +1,21 @@
 import { useEffect, useRef } from 'react';
 import { ArrowRight, ArrowUpRight, Clock, Star } from 'lucide-react';
-import { BARBERS, STUDIO_INFO } from '../data/studioData';
+import type { StudioConfig } from '../types';
 import { gsap, prefersReducedMotion } from '../lib/motion';
 import { AnimatedNumber, MagneticWrap, SplitText } from './MotionEffects';
 
 interface HeroSectionProps {
+  config: StudioConfig;
   onOpenBookingModal: () => void;
   onQuickBookBarber: (barberId: string) => void;
 }
 
-export function HeroSection({ onOpenBookingModal, onQuickBookBarber }: HeroSectionProps) {
+export function HeroSection({
+  config,
+  onOpenBookingModal,
+  onQuickBookBarber,
+}: HeroSectionProps) {
+  const firstBarber = config.barbers[0];
   const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -117,7 +123,7 @@ export function HeroSection({ onOpenBookingModal, onQuickBookBarber }: HeroSecti
             {/* Real barber portrait stack + Anime.js animated counters */}
             <div className="hero-fade mt-10 flex items-center gap-4 border-t border-line pt-6 sm:mt-11">
               <div className="flex -space-x-2.5">
-                {BARBERS.map((barber) => (
+                {config.barbers.slice(0, 4).map((barber) => (
                   <img
                     key={barber.id}
                     src={barber.image}
@@ -129,12 +135,12 @@ export function HeroSection({ onOpenBookingModal, onQuickBookBarber }: HeroSecti
               <div className="text-[13px]">
                 <p className="flex items-center gap-1 font-semibold text-ink">
                   <Star className="h-3.5 w-3.5 fill-amber-warm text-amber-warm" />
-                  <AnimatedNumber value={STUDIO_INFO.rating} decimals={1} duration={850} />
+                  <AnimatedNumber value={config.info.rating} decimals={1} duration={850} />
                   <span className="font-normal text-ink-muted">
-                    (<AnimatedNumber value={STUDIO_INFO.reviewCount} duration={950} /> reviews)
+                    (<AnimatedNumber value={config.info.reviewCount} duration={950} /> reviews)
                   </span>
                 </p>
-                <p className="text-[12px] text-ink-muted">418 Mercer St, SoHo · Walk-ins welcome</p>
+                <p className="text-[12px] text-ink-muted">{config.info.address} · Walk-ins welcome</p>
               </div>
             </div>
           </div>
@@ -166,7 +172,7 @@ export function HeroSection({ onOpenBookingModal, onQuickBookBarber }: HeroSecti
                 />
                 <button
                   type="button"
-                  onClick={() => onQuickBookBarber('mateo')}
+                  onClick={() => firstBarber && onQuickBookBarber(firstBarber.id)}
                   className="group absolute inset-x-2 bottom-2 flex items-center justify-between gap-2 rounded-xl bg-white/95 p-2.5 text-left shadow-lg backdrop-blur-sm transition-transform hover:scale-[1.02] active:scale-[0.97] cursor-pointer sm:inset-x-3 sm:bottom-3 sm:p-3.5"
                 >
                   <div className="min-w-0">
@@ -175,7 +181,7 @@ export function HeroSection({ onOpenBookingModal, onQuickBookBarber }: HeroSecti
                       Next open
                     </p>
                     <p className="tabular-nums-clean truncate text-[11px] font-semibold text-ink sm:text-[13px]">
-                      Today, 4:30 PM · Mateo
+                      {firstBarber ? `${firstBarber.nextSlot} · ${firstBarber.name.split(' ')[0]}` : 'Book online'}
                     </p>
                   </div>
                   <span className="btn-jelly-dark flex h-8 w-8 shrink-0 items-center justify-center rounded-full">

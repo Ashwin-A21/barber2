@@ -1,13 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { animate, stagger } from 'animejs';
 import { ArrowRight, Check, Clock, Plus } from 'lucide-react';
-import { ADDONS, SERVICES } from '../data/studioData';
 import { gsap, prefersReducedMotion } from '../lib/motion';
-import type { ServiceCategory } from '../types';
+import type { AddonItem, ServiceCategory, ServiceItem } from '../types';
 import { formatDuration } from '../utils/booking';
 import { AnimatedNumber, MagneticWrap, SplitText, updatePointerSheen } from './MotionEffects';
 
 interface ServicesSectionProps {
+  services: ServiceItem[];
+  addons: AddonItem[];
   activeCategory: 'All' | ServiceCategory;
   onChangeCategory: (cat: 'All' | ServiceCategory) => void;
   selectedServiceId: string | null;
@@ -26,6 +27,8 @@ const CATEGORIES: ('All' | ServiceCategory)[] = [
 ];
 
 export function ServicesSection({
+  services,
+  addons,
   activeCategory,
   onChangeCategory,
   selectedServiceId,
@@ -39,11 +42,11 @@ export function ServicesSection({
 
   const filtered =
     activeCategory === 'All'
-      ? SERVICES
-      : SERVICES.filter((s) => s.category === activeCategory);
+      ? services
+      : services.filter((s) => s.category === activeCategory);
 
-  const chosenService = SERVICES.find((s) => s.id === selectedServiceId) ?? null;
-  const chosenAddons = ADDONS.filter((a) => selectedAddonIds.includes(a.id));
+  const chosenService = services.find((s) => s.id === selectedServiceId) ?? null;
+  const chosenAddons = addons.filter((a) => selectedAddonIds.includes(a.id));
   const total =
     (chosenService?.price ?? 0) + chosenAddons.reduce((sum, a) => sum + a.price, 0);
   const duration =
@@ -194,7 +197,7 @@ export function ServicesSection({
             <div className="pt-6">
               <p className="text-[13px] font-semibold text-ink">Add-ons</p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                {ADDONS.map((addon) => {
+                {addons.map((addon) => {
                   const active = selectedAddonIds.includes(addon.id);
                   return (
                     <button

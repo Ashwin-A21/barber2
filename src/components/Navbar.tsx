@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, stagger } from 'animejs';
 import { Calendar, Menu, X } from 'lucide-react';
-import { STUDIO_INFO } from '../data/studioData';
 import { prefersReducedMotion } from '../lib/motion';
 import { MagneticWrap } from './MotionEffects';
 
@@ -176,7 +175,7 @@ export function Navbar({
             <div>
               <div className="flex items-center justify-between border-b border-line pb-4">
                 <span className="font-display text-xl font-bold lowercase tracking-[-0.04em] text-ink">
-                  {STUDIO_INFO.name}
+                  {studioName}
                 </span>
                 <button
                   type="button"
