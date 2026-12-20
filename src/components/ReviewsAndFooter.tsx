@@ -3,6 +3,7 @@ import { ArrowRight, Check, Copy, ExternalLink, MapPin, Star } from 'lucide-reac
 import { gsap, prefersReducedMotion } from '../lib/motion';
 import type { ReviewItem, StudioInfo } from '../types';
 import { isStudioOpenNow } from '../utils/booking';
+import { BrandLogo } from './BrandLogo';
 import { AnimatedNumber, MagneticWrap, SplitText, updatePointerSheen } from './MotionEffects';
 
 interface ReviewsAndFooterProps {
@@ -227,13 +228,11 @@ export function ReviewsAndFooter({
         </div>
       </section>
 
-      <footer className="border-t border-line bg-surface py-12">
+      <footer className="border-t border-line bg-surface pt-12 pb-28 lg:pb-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div>
-              <p className="font-display text-2xl font-bold lowercase tracking-[-0.04em] text-ink">
-                {info.name}
-              </p>
+              <BrandLogo name={info.name} size="md" showSub />
               <p className="mt-1.5 text-[13px] text-ink-soft">
                 {info.phone} · {info.email}
               </p>

@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { AdminPanel } from './components/AdminPanel';
 import { BarbersSection } from './components/BarbersSection';
 import { BookingModal } from './components/BookingModal';
 import { HeroSection } from './components/HeroSection';
 import { LookbookSection } from './components/LookbookSection';
+import { AnimatedNumber } from './components/MotionEffects';
 import { MyBookingsDrawer } from './components/MyBookingsDrawer';
 import { Navbar } from './components/Navbar';
 import { ReviewsAndFooter } from './components/ReviewsAndFooter';
@@ -26,6 +28,7 @@ import type {
   StudioConfig,
 } from './types';
 import {
+  calculateTotals,
   getDefaultReservations,
   getDefaultStudioConfig,
   loadReservations,
@@ -102,7 +105,7 @@ export function App() {
 
   // Update document title dynamically when admin edits brand name
   useEffect(() => {
-    document.title = `${config.info.name} — Modern Haircuts & Grooming`;
+    document.title = `${config.info.name.toUpperCase()} — Modern Haircuts & Grooming`;
   }, [config.info.name]);
 
   // Lenis smooth scroll on storefront only
@@ -142,6 +145,10 @@ export function App() {
     (r) => r.status === 'confirmed' || r.status === 'pending',
   ).length;
   const pendingCount = reservations.filter((r) => r.status === 'pending').length;
+  const quickTotals = useMemo(
+    () => calculateTotals(draft.serviceId, draft.addonIds, config.services, config.addons),
+    [draft.serviceId, draft.addonIds, config.services, config.addons],
+  );
 
   const openAdmin = useCallback(() => {
     window.location.hash = '#/admin';
@@ -388,9 +395,37 @@ export function App() {
         onBookNew={handleOpenBookingModal}
       />
 
+      {/* Mobile Floating Thumb Quick-Book Bar */}
+      {!modalOpen && !drawerOpen && (
+        <div className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/94 px-4 pt-3 backdrop-blur-md lg:hidden">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="truncate text-[11px] text-ink-muted">
+                {quickTotals.service ? quickTotals.service.name : 'Book online'}
+                {quickTotals.addons.length > 0 ? ` +${quickTotals.addons.length}` : ''}
+              </p>
+              <p className="font-display text-[16px] font-semibold text-ink">
+                <AnimatedNumber value={quickTotals.totalPrice} prefix="$" duration={360} />
+                <span className="ml-1.5 font-sans text-[11px] font-normal text-ink-muted">
+                  · {quickTotals.totalDuration}m
+                </span>
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleProceedToSchedule}
+              className="btn-jelly-dark inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full px-5 text-[13px] font-medium cursor-pointer"
+            >
+              Book now
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {toast && (
         <div
-          className="animate-gentle-in fixed bottom-5 right-5 z-50 rounded-full bg-ink px-5 py-2.5 text-[13px] font-medium text-white shadow-lg"
+          className="animate-gentle-in fixed bottom-22 right-4 z-50 rounded-full bg-ink px-5 py-2.5 text-[13px] font-medium text-white shadow-lg lg:bottom-5 lg:right-5"
           role="status"
           aria-live="polite"
         >

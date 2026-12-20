@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, stagger } from 'animejs';
 import { Calendar, Menu, X } from 'lucide-react';
-import { prefersReducedMotion } from '../lib/motion';
+import { gsap, prefersReducedMotion } from '../lib/motion';
+import { BrandLogo } from './BrandLogo';
 import { MagneticWrap } from './MotionEffects';
 
 interface NavbarProps {
@@ -33,6 +34,7 @@ export function Navbar({
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
+  const progressRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -41,27 +43,38 @@ export function Navbar({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Anime.js staggered entrance on logo letters & nav links
+  // Anime.js staggered entrance + GSAP ScrollTrigger reading progress line
   useEffect(() => {
-    if (prefersReducedMotion() || !headerRef.current) return;
-    const letters = headerRef.current.querySelectorAll('.nav-letter');
-    const items = headerRef.current.querySelectorAll('.nav-item-stagger');
+    if (prefersReducedMotion()) return;
+    if (headerRef.current) {
+      const items = headerRef.current.querySelectorAll('.nav-item-stagger');
+      animate(items, {
+        y: [10, 0],
+        opacity: [0, 1],
+        delay: stagger(45, { start: 120 }),
+        duration: 500,
+        ease: 'outCubic',
+      });
+    }
 
-    animate(letters, {
-      y: [14, 0],
-      opacity: [0, 1],
-      delay: stagger(32, { start: 60 }),
-      duration: 520,
-      ease: 'outExpo',
+    if (!progressRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        progressRef.current,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.15,
+          },
+        },
+      );
     });
-
-    animate(items, {
-      y: [8, 0],
-      opacity: [0, 1],
-      delay: stagger(45, { start: 180 }),
-      duration: 460,
-      ease: 'outCubic',
-    });
+    return () => ctx.revert();
   }, []);
 
   useEffect(() => {
@@ -83,19 +96,9 @@ export function Navbar({
             : 'border-b border-transparent bg-white'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
-          <a
-            href="#top"
-            className="flex items-center gap-2 text-ink shrink-0"
-            aria-label="barber home"
-          >
-            <span className="font-display inline-flex text-[22px] font-bold lowercase tracking-[-0.04em]">
-              {studioName.split('').map((ch, i) => (
-                <span key={i} className="nav-letter inline-block">
-                  {ch}
-                </span>
-              ))}
-            </span>
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
+          <a href="#top" className="shrink-0" aria-label={`${studioName} home`}>
+            <BrandLogo name={studioName} size="md" showSub />
           </a>
 
           <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
@@ -160,23 +163,29 @@ export function Navbar({
             </button>
           </div>
         </div>
+
+        {/* Hairline GSAP scroll progress bar */}
+        <div
+          ref={progressRef}
+          aria-hidden="true"
+          className="h-[2px] w-full origin-left bg-gradient-to-r from-ink via-[#8C6239] to-ink will-change-transform"
+          style={{ transform: 'scaleX(0)' }}
+        />
       </header>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
           <div
-            className="absolute inset-0 bg-ink/35 backdrop-blur-xs"
+            className="animate-gentle-in absolute inset-0 bg-ink/40 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
           <nav
             aria-label="Mobile navigation"
-            className="absolute right-0 top-0 flex h-full w-[min(84vw,320px)] flex-col justify-between bg-white p-6"
+            className="animate-sheet-in absolute right-0 top-0 flex h-full w-[min(84vw,320px)] flex-col justify-between bg-white p-6 safe-bottom shadow-2xl"
           >
             <div>
               <div className="flex items-center justify-between border-b border-line pb-4">
-                <span className="font-display text-xl font-bold lowercase tracking-[-0.04em] text-ink">
-                  {studioName}
-                </span>
+                <BrandLogo name={studioName} size="sm" />
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
@@ -186,13 +195,13 @@ export function Navbar({
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <div className="mt-4 flex flex-col gap-1">
+              <div className="mt-5 flex flex-col gap-1">
                 {NAV_LINKS.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-xl px-3 py-3 text-[16px] font-medium text-ink hover:bg-surface"
+                    className="rounded-xl px-3.5 py-3.5 text-[16px] font-medium text-ink transition-colors active:bg-surface hover:bg-surface"
                   >
                     {link.label}
                   </a>
@@ -203,9 +212,14 @@ export function Navbar({
                     setMobileOpen(false);
                     onOpenAdmin();
                   }}
-                  className="rounded-xl px-3 py-3 text-left text-[16px] font-medium text-ink-soft hover:bg-surface hover:text-ink cursor-pointer"
+                  className="flex items-center justify-between rounded-xl px-3.5 py-3.5 text-left text-[16px] font-medium text-ink-soft hover:bg-surface hover:text-ink cursor-pointer"
                 >
-                  Admin panel{pendingCount > 0 ? ` (${pendingCount})` : ''}
+                  <span>Admin panel</span>
+                  {pendingCount > 0 && (
+                    <span className="tabular-nums-clean rounded-full bg-amber-soft px-2 py-0.5 text-[11px] font-semibold text-amber-warm">
+                      {pendingCount} pending
+                    </span>
+                  )}
                 </button>
               </div>
             </div>

@@ -52,7 +52,7 @@ export function BookingModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-gentle-in flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl bg-surface sm:rounded-2xl"
+        className="animate-modal-rise flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl bg-surface shadow-2xl sm:rounded-2xl"
       >
         <div className="flex shrink-0 items-center justify-between border-b border-line bg-white px-6 py-4">
           <h2 className="font-display text-xl font-semibold text-ink">Reserve a chair</h2>

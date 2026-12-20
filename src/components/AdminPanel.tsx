@@ -21,6 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import { TIME_SLOTS } from '../data/studioData';
+import { BrandLogo } from './BrandLogo';
 import type {
   AddonItem,
   Barber,
@@ -353,9 +354,7 @@ export function AdminPanel({
       <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur-md">
         <div className="flex h-15 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="font-display text-lg font-bold lowercase tracking-[-0.04em] text-ink truncate">
-              {config.info.name}
-            </span>
+            <BrandLogo name={config.info.name} size="sm" />
             <span className="rounded-full bg-surface-alt px-2.5 py-0.5 text-[11px] font-semibold text-ink-soft">
               Admin
             </span>

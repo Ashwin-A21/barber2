@@ -61,7 +61,7 @@ export function MyBookingsDrawer({
     >
       <aside
         onClick={(e) => e.stopPropagation()}
-        className="flex h-full w-full max-w-md flex-col bg-surface"
+        className="animate-sheet-in flex h-full w-full max-w-md flex-col bg-surface shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-line bg-white px-6 py-4">
           <div>

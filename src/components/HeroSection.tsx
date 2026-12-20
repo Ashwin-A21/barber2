@@ -25,31 +25,34 @@ export function HeroSection({
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
       tl.from('.split-word', {
-        yPercent: 115,
+        yPercent: 120,
         opacity: 0,
-        duration: 0.85,
-        stagger: 0.055,
+        rotate: 1.5,
+        duration: 0.9,
+        stagger: 0.05,
+        ease: 'power4.out',
       })
         .from(
           '.hero-fade',
           {
-            y: 18,
+            y: 22,
             opacity: 0,
-            duration: 0.65,
+            duration: 0.72,
             stagger: 0.08,
+            ease: 'power3.out',
           },
-          '-=0.45',
+          '-=0.52',
         )
         .from(
           '.hero-photo',
           {
-            clipPath: 'inset(100% 0% 0% 0%)',
-            scale: 1.06,
-            duration: 0.95,
-            stagger: 0.1,
-            ease: 'power3.inOut',
+            clipPath: 'inset(100% 0% 0% 0% round 16px)',
+            scale: 1.09,
+            duration: 1.05,
+            stagger: 0.12,
+            ease: 'power4.inOut',
           },
-          '-=0.75',
+          '-=0.82',
         );
 
       // Gentle continuous scroll-linked parallax inside collage
@@ -83,13 +86,13 @@ export function HeroSection({
     <section
       id="top"
       ref={sectionRef}
-      className="bg-white pt-6 pb-16 sm:pt-10 sm:pb-24 overflow-hidden"
+      className="bg-white pt-4 pb-12 sm:pt-10 sm:pb-24 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid items-center gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Clean copy with word-by-word masked reveal & magnetic jelly CTAs */}
           <div className="lg:col-span-5">
-            <h1 className="font-display text-[clamp(2.45rem,4.9vw,4.35rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-ink">
+            <h1 className="font-display text-[clamp(2.2rem,5.2vw,4.35rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-ink">
               <SplitText
                 text={config.info.heroHeadline || 'Better cuts, without the barbershop chaos.'}
               />
