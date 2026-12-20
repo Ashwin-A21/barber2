@@ -299,7 +299,7 @@ export function App() {
           onChangeConfig={setConfig}
           reservations={reservations}
           onUpdateReservationStatus={handleUpdateStatus}
-          onAddReservation={handleConfirmReservation}
+          onSaveReservation={handleConfirmReservation}
           onDeleteReservation={handleDeleteReservation}
           onResetDefaults={handleResetDefaults}
           onExitAdmin={exitAdmin}

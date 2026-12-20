@@ -82,6 +82,8 @@ export interface StudioInfo {
   rating: number;
   reviewCount: number;
   subway: string;
+  heroHeadline?: string;
+  heroSubheadline?: string;
   hours: StudioHour[];
 }
 

@@ -89,6 +89,9 @@ export function getDefaultStudioConfig(): StudioConfig {
   return {
     info: {
       ...STUDIO_INFO,
+      heroHeadline: 'Better cuts, without the barbershop chaos.',
+      heroSubheadline:
+        'A calm second-floor studio on Mercer Street with four master barbers, full 45-minute appointments, and effortless online booking.',
       hours: STUDIO_INFO.hours.map((h) => ({ ...h, closed: false })),
     },
     services: SERVICES.map((s) => ({ ...s, includes: [...s.includes] })),
@@ -109,6 +112,12 @@ export function getDefaultReservations(): Reservation[] {
   const today = new Date();
   const tomorrow = new Date(today);
   tomorrow.setDate(today.getDate() + 1);
+  const yesterday = new Date(today);
+  yesterday.setDate(today.getDate() - 1);
+  const twoDaysAgo = new Date(today);
+  twoDaysAgo.setDate(today.getDate() - 2);
+  const inTwoDays = new Date(today);
+  inTwoDays.setDate(today.getDate() + 2);
 
   return [
     {
@@ -154,6 +163,27 @@ export function getDefaultReservations(): Reservation[] {
       createdAt: new Date(Date.now() - 4 * 3600000).toISOString(),
     },
     {
+      id: 'demo-confirmed-2',
+      code: 'BRB-6R1N',
+      serviceId: 'skin-fade',
+      addonIds: ['precision-wax'],
+      barberId: 'devon',
+      assignedBarberId: 'devon',
+      date: toISODate(today),
+      time: '14:00',
+      durationMin: 55,
+      totalPrice: 100,
+      customerName: 'Ethan Brooks',
+      customerPhone: '(212) 555-0192',
+      customerEmail: 'ethan@example.com',
+      drink: 'Still water',
+      notes: 'Mid skin fade.',
+      smsReminder: true,
+      emailReminder: false,
+      status: 'confirmed',
+      createdAt: new Date(Date.now() - 8 * 3600000).toISOString(),
+    },
+    {
       id: 'demo-pending-2',
       code: 'BRB-9D3Q',
       serviceId: 'scissor-restructure',
@@ -173,6 +203,69 @@ export function getDefaultReservations(): Reservation[] {
       emailReminder: true,
       status: 'pending',
       createdAt: new Date(Date.now() - 18 * 60000).toISOString(),
+    },
+    {
+      id: 'demo-confirmed-3',
+      code: 'BRB-3V8L',
+      serviceId: 'kova-full-ritual',
+      addonIds: [],
+      barberId: 'marcus',
+      assignedBarberId: 'marcus',
+      date: toISODate(inTwoDays),
+      time: '15:30',
+      durationMin: 90,
+      totalPrice: 135,
+      customerName: 'Julian Reed',
+      customerPhone: '(212) 555-0124',
+      customerEmail: 'julian@example.com',
+      drink: 'Espresso',
+      notes: 'Wedding prep cut.',
+      smsReminder: true,
+      emailReminder: true,
+      status: 'confirmed',
+      createdAt: new Date(Date.now() - 10 * 3600000).toISOString(),
+    },
+    {
+      id: 'demo-done-1',
+      code: 'BRB-5M2W',
+      serviceId: 'signature-cut',
+      addonIds: [],
+      barberId: 'kenji',
+      assignedBarberId: 'kenji',
+      date: toISODate(yesterday),
+      time: '12:30',
+      durationMin: 45,
+      totalPrice: 75,
+      customerName: 'Owen Park',
+      customerPhone: '(212) 555-0141',
+      customerEmail: 'owen@example.com',
+      drink: 'Cold brew',
+      notes: '',
+      smsReminder: false,
+      emailReminder: true,
+      status: 'completed',
+      createdAt: new Date(Date.now() - 26 * 3600000).toISOString(),
+    },
+    {
+      id: 'demo-done-2',
+      code: 'BRB-8T4C',
+      serviceId: 'executive-duo',
+      addonIds: [],
+      barberId: 'marcus',
+      assignedBarberId: 'marcus',
+      date: toISODate(twoDaysAgo),
+      time: '17:00',
+      durationMin: 75,
+      totalPrice: 110,
+      customerName: 'Rafael Silva',
+      customerPhone: '(212) 555-0177',
+      customerEmail: 'rafael@example.com',
+      drink: 'Espresso',
+      notes: '',
+      smsReminder: true,
+      emailReminder: true,
+      status: 'completed',
+      createdAt: new Date(Date.now() - 52 * 3600000).toISOString(),
     },
   ];
 }

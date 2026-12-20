@@ -90,12 +90,14 @@ export function HeroSection({
           {/* Left: Clean copy with word-by-word masked reveal & magnetic jelly CTAs */}
           <div className="lg:col-span-5">
             <h1 className="font-display text-[clamp(2.45rem,4.9vw,4.35rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-ink">
-              <SplitText text="Better cuts, without the barbershop chaos." />
+              <SplitText
+                text={config.info.heroHeadline || 'Better cuts, without the barbershop chaos.'}
+              />
             </h1>
 
             <p className="hero-fade mt-5 max-w-md text-[15px] leading-[1.62] text-ink-soft sm:text-[16px]">
-              A calm second-floor studio on Mercer Street with four master barbers, full 45-minute
-              appointments, and effortless online booking.
+              {config.info.heroSubheadline ||
+                'A calm second-floor studio on Mercer Street with four master barbers, full 45-minute appointments, and effortless online booking.'}
             </p>
 
             <div className="hero-fade mt-8 flex flex-wrap items-center gap-3.5 sm:mt-9">
