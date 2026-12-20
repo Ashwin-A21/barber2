@@ -1,14 +1,15 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Star } from 'lucide-react';
-import { BARBERS } from '../data/studioData';
 import { gsap, prefersReducedMotion } from '../lib/motion';
+import type { Barber } from '../types';
 import { MagneticWrap, SplitText, updatePointerSheen } from './MotionEffects';
 
 interface BarbersSectionProps {
+  barbers: Barber[];
   onBookBarber: (barberId: string) => void;
 }
 
-export function BarbersSection({ onBookBarber }: BarbersSectionProps) {
+export function BarbersSection({ barbers, onBookBarber }: BarbersSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -60,7 +61,7 @@ export function BarbersSection({ onBookBarber }: BarbersSectionProps) {
         </div>
 
         <div className="barbers-grid no-scrollbar -mx-4 mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-          {BARBERS.map((barber) => (
+          {barbers.map((barber) => (
             <article
               key={barber.id}
               onPointerMove={updatePointerSheen}

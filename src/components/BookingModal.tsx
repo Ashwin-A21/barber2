@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
-import type { BookingDraft, Reservation } from '../types';
+import type { BookingDraft, Reservation, StudioConfig } from '../types';
 import { ReservationFlow } from './ReservationFlow';
 
 interface BookingModalProps {
   open: boolean;
   onClose: () => void;
+  config: StudioConfig;
   draft: BookingDraft;
   onChangeDraft: (updater: (prev: BookingDraft) => BookingDraft) => void;
   reservations: Reservation[];
@@ -17,6 +18,7 @@ interface BookingModalProps {
 export function BookingModal({
   open,
   onClose,
+  config,
   draft,
   onChangeDraft,
   reservations,
@@ -66,6 +68,7 @@ export function BookingModal({
 
         <div data-lenis-prevent className="overflow-y-auto p-5 sm:p-7">
           <ReservationFlow
+            config={config}
             draft={draft}
             onChangeDraft={onChangeDraft}
             reservations={reservations}

@@ -1,22 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, Copy, ExternalLink, MapPin, Star } from 'lucide-react';
-import { REVIEWS, STUDIO_INFO } from '../data/studioData';
 import { gsap, prefersReducedMotion } from '../lib/motion';
+import type { ReviewItem, StudioInfo } from '../types';
 import { isStudioOpenNow } from '../utils/booking';
 import { AnimatedNumber, MagneticWrap, SplitText, updatePointerSheen } from './MotionEffects';
 
 interface ReviewsAndFooterProps {
+  info: StudioInfo;
+  reviews: ReviewItem[];
   onOpenBookingModal: () => void;
+  onOpenAdmin: () => void;
 }
 
-export function ReviewsAndFooter({ onOpenBookingModal }: ReviewsAndFooterProps) {
+export function ReviewsAndFooter({
+  info,
+  reviews,
+  onOpenBookingModal,
+  onOpenAdmin,
+}: ReviewsAndFooterProps) {
   const [copiedAddress, setCopiedAddress] = useState(false);
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const reviewsRef = useRef<HTMLElement | null>(null);
   const visitRef = useRef<HTMLElement | null>(null);
   const todayIdx = new Date().getDay();
-  const studioStatus = isStudioOpenNow();
+  const studioStatus = isStudioOpenNow(info);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -59,7 +67,7 @@ export function ReviewsAndFooter({ onOpenBookingModal }: ReviewsAndFooterProps) 
 
   const handleCopyAddress = async () => {
     try {
-      await navigator.clipboard.writeText(`${STUDIO_INFO.address}, ${STUDIO_INFO.city}`);
+      await navigator.clipboard.writeText(`${info.address}, ${info.city}`);
       setCopiedAddress(true);
       setTimeout(() => setCopiedAddress(false), 2000);
     } catch {
@@ -85,16 +93,16 @@ export function ReviewsAndFooter({ onOpenBookingModal }: ReviewsAndFooterProps) 
             <p className="inline-flex items-center gap-1.5 text-[14px] text-ink-soft">
               <Star className="h-4 w-4 fill-amber-warm text-amber-warm" />
               <AnimatedNumber
-                value={STUDIO_INFO.rating}
+                value={info.rating}
                 decimals={1}
                 className="font-semibold text-ink"
               />
-              average across <AnimatedNumber value={STUDIO_INFO.reviewCount} /> reviews
+              average across <AnimatedNumber value={info.reviewCount} /> reviews
             </p>
           </div>
 
           <div className="reviews-grid mt-9 grid gap-5 md:grid-cols-3">
-            {REVIEWS.map((review) => (
+            {reviews.map((review) => (
               <blockquote
                 key={review.id}
                 onPointerMove={updatePointerSheen}
@@ -138,11 +146,11 @@ export function ReviewsAndFooter({ onOpenBookingModal }: ReviewsAndFooterProps) 
                   SoHo Flagship Studio
                 </p>
                 <h2 className="font-display mt-3 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
-                  418 Mercer Street, Floor 2
+                  {info.address}
                 </h2>
                 <p className="mt-3 max-w-md text-[15px] leading-relaxed text-white/80">
                   Buzz suite #2B on arrival and take the elevator upstairs. Two minutes south of
-                  Prince Street station ({STUDIO_INFO.subway}).
+                  Prince Street station ({info.subway}).
                 </p>
 
                 <div className="mt-7 flex flex-wrap gap-3">
@@ -191,7 +199,7 @@ export function ReviewsAndFooter({ onOpenBookingModal }: ReviewsAndFooterProps) 
                   <span className="text-white/80">{studioStatus.label}</span>
                 </div>
                 <ul className="mt-2 divide-y divide-white/10 text-[13px]">
-                  {STUDIO_INFO.hours.map((h) => {
+                  {info.hours.map((h) => {
                     const isToday = h.dayIndex === todayIdx;
                     return (
                       <li
@@ -224,22 +232,29 @@ export function ReviewsAndFooter({ onOpenBookingModal }: ReviewsAndFooterProps) 
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div>
               <p className="font-display text-2xl font-bold lowercase tracking-[-0.04em] text-ink">
-                {STUDIO_INFO.name}
+                {info.name}
               </p>
               <p className="mt-1.5 text-[13px] text-ink-soft">
-                {STUDIO_INFO.phone} · {STUDIO_INFO.email}
+                {info.phone} · {info.email}
               </p>
               <div className="mt-4 flex flex-wrap gap-5 text-[13px] text-ink-muted">
                 <a href="#services" className="hover:text-ink">Services</a>
                 <a href="#barbers" className="hover:text-ink">Barbers</a>
                 <a href="#lookbook" className="hover:text-ink">Lookbook</a>
+                <button
+                  type="button"
+                  onClick={onOpenAdmin}
+                  className="hover:text-ink cursor-pointer"
+                >
+                  Admin
+                </button>
                 <a
                   href="https://instagram.com"
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-ink"
                 >
-                  {STUDIO_INFO.instagram}
+                  {info.instagram}
                 </a>
               </div>
             </div>
@@ -279,7 +294,7 @@ export function ReviewsAndFooter({ onOpenBookingModal }: ReviewsAndFooterProps) 
           </div>
 
           <p className="mt-8 border-t border-line pt-6 text-[12px] text-ink-muted">
-            © {new Date().getFullYear()} barber · {STUDIO_INFO.address}, {STUDIO_INFO.city}
+            © {new Date().getFullYear()} {info.name} · {info.address}, {info.city}
           </p>
         </div>
       </footer>

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
-import { BARBERS, SERVICES } from '../data/studioData';
-import type { Reservation } from '../types';
+import type { Reservation, StudioConfig } from '../types';
 import {
   downloadICS,
   formatCurrency,
@@ -13,6 +12,7 @@ import {
 interface MyBookingsDrawerProps {
   open: boolean;
   onClose: () => void;
+  config: StudioConfig;
   reservations: Reservation[];
   onCancelReservation: (id: string) => void;
   onReschedule: (reservation: Reservation) => void;
@@ -22,6 +22,7 @@ interface MyBookingsDrawerProps {
 export function MyBookingsDrawer({
   open,
   onClose,
+  config,
   reservations,
   onCancelReservation,
   onReschedule,
@@ -99,10 +100,18 @@ export function MyBookingsDrawer({
           ) : (
             <div className="space-y-3">
               {sorted.map((res) => {
-                const service = SERVICES.find((s) => s.id === res.serviceId);
-                const barber = BARBERS.find((b) => b.id === res.assignedBarberId);
-                const isCancelled = res.status === 'cancelled';
+                const service = config.services.find((s) => s.id === res.serviceId);
+                const barber = config.barbers.find((b) => b.id === res.assignedBarberId);
+                const isCancelled = res.status === 'cancelled' || res.status === 'rejected';
                 const confirmingCancel = confirmCancelId === res.id;
+                const badgeClass =
+                  res.status === 'confirmed'
+                    ? 'bg-ok-soft text-ok'
+                    : res.status === 'pending'
+                      ? 'bg-amber-soft text-amber-warm'
+                      : res.status === 'rejected'
+                        ? 'bg-danger-soft text-danger'
+                        : 'bg-surface-alt text-ink-muted';
 
                 return (
                   <div
@@ -114,13 +123,9 @@ export function MyBookingsDrawer({
                     <div className="flex items-center justify-between text-[12px]">
                       <span className="tabular-nums-clean font-semibold text-ink">{res.code}</span>
                       <span
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                          isCancelled
-                            ? 'bg-danger-soft text-danger'
-                            : 'bg-ok-soft text-ok'
-                        }`}
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium capitalize ${badgeClass}`}
                       >
-                        {isCancelled ? 'Cancelled' : 'Confirmed'}
+                        {res.status}
                       </span>
                     </div>
 
@@ -167,7 +172,9 @@ export function MyBookingsDrawer({
                           <div className="flex gap-2">
                             <button
                               type="button"
-                              onClick={() => downloadICS(res)}
+                              onClick={() =>
+                                downloadICS(res, config.services, config.barbers, config.info)
+                              }
                               className="rounded-full border border-line px-3.5 py-1.5 text-[12px] font-medium text-ink hover:bg-surface cursor-pointer"
                             >
                               .ics

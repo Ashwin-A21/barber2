@@ -1,14 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, CalendarPlus, Check, Copy, Plus } from 'lucide-react';
-import {
-  ADDONS,
-  BARBERS,
-  DRINK_PREFERENCES,
-  SERVICES,
-  STUDIO_INFO,
-  TIME_SLOTS,
-} from '../data/studioData';
-import type { BookingDraft, Reservation } from '../types';
+import { DRINK_PREFERENCES, TIME_SLOTS } from '../data/studioData';
+import type { BookingDraft, Reservation, StudioConfig } from '../types';
 import {
   calculateTotals,
   downloadICS,
@@ -24,6 +17,7 @@ import {
 } from '../utils/booking';
 
 interface ReservationFlowProps {
+  config: StudioConfig;
   draft: BookingDraft;
   onChangeDraft: (updater: (prev: BookingDraft) => BookingDraft) => void;
   reservations: Reservation[];
@@ -43,6 +37,7 @@ const STEPS = [
 type FormErrors = Partial<Record<'name' | 'phone' | 'email', string>>;
 
 export function ReservationFlow({
+  config,
   draft,
   onChangeDraft,
   reservations,
@@ -51,6 +46,7 @@ export function ReservationFlow({
   onCloseModal,
   initialStep,
 }: ReservationFlowProps) {
+  const { services: SERVICES, addons: ADDONS, barbers: BARBERS, info: STUDIO_INFO } = config;
   const [step, setStep] = useState<number>(() => {
     if (initialStep) return initialStep;
     if (draft.rescheduleId && draft.serviceId) return 2;
@@ -62,8 +58,8 @@ export function ReservationFlow({
 
   const days = useMemo(() => getNextDays(14), []);
   const { service, addons, totalPrice, totalDuration } = useMemo(
-    () => calculateTotals(draft.serviceId, draft.addonIds),
-    [draft.serviceId, draft.addonIds],
+    () => calculateTotals(draft.serviceId, draft.addonIds, SERVICES, ADDONS),
+    [draft.serviceId, draft.addonIds, SERVICES, ADDONS],
   );
 
   const unavailableSlots = useMemo(
@@ -73,8 +69,11 @@ export function ReservationFlow({
         draft.date,
         reservations,
         draft.rescheduleId,
+        BARBERS,
+        config.blockedSlots,
+        STUDIO_INFO,
       ),
-    [draft.barberId, draft.date, reservations, draft.rescheduleId],
+    [draft.barberId, draft.date, reservations, draft.rescheduleId, BARBERS, config.blockedSlots, STUDIO_INFO],
   );
 
   useEffect(() => {
@@ -140,6 +139,9 @@ export function ReservationFlow({
       draft.time,
       reservations,
       draft.rescheduleId,
+      BARBERS,
+      config.blockedSlots,
+      STUDIO_INFO,
     );
     const reservation: Reservation = {
       id: draft.rescheduleId ?? crypto.randomUUID(),
@@ -159,7 +161,7 @@ export function ReservationFlow({
       notes: draft.notes.trim(),
       smsReminder: draft.smsReminder,
       emailReminder: draft.emailReminder,
-      status: 'confirmed',
+      status: config.settings.autoConfirmBookings ? 'confirmed' : 'pending',
       createdAt: new Date().toISOString(),
     };
     onConfirmReservation(reservation);
@@ -190,13 +192,21 @@ export function ReservationFlow({
 
     return (
       <div className="animate-gentle-in mx-auto max-w-lg rounded-2xl border border-line bg-white p-6 sm:p-8">
-        <div className="inline-flex items-center gap-2 rounded-full bg-ok-soft px-3 py-1 text-[12px] font-medium text-ok">
+        <div
+          className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-[12px] font-medium ${
+            confirmed.status === 'confirmed'
+              ? 'bg-ok-soft text-ok'
+              : 'bg-amber-soft text-amber-warm'
+          }`}
+        >
           <Check className="h-3.5 w-3.5" />
-          Confirmed
+          {confirmed.status === 'confirmed' ? 'Confirmed' : 'Pending approval'}
         </div>
 
         <h3 className="font-display mt-4 text-2xl font-semibold text-ink sm:text-3xl">
-          You’re booked, {confirmed.customerName.split(' ')[0]}.
+          {confirmed.status === 'confirmed'
+            ? `You’re booked, ${confirmed.customerName.split(' ')[0]}.`
+            : `Request received, ${confirmed.customerName.split(' ')[0]}.`}
         </h3>
         <p className="mt-1.5 text-[13px] text-ink-soft">
           Reference <span className="tabular-nums-clean font-semibold text-ink">{confirmed.code}</span> ·
@@ -240,7 +250,7 @@ export function ReservationFlow({
         <div className="mt-6 flex flex-wrap gap-2.5">
           <button
             type="button"
-            onClick={() => downloadICS(confirmed)}
+            onClick={() => downloadICS(confirmed, SERVICES, BARBERS, STUDIO_INFO)}
             className="btn-jelly-dark inline-flex h-11 flex-1 min-w-[160px] items-center justify-center gap-2 rounded-full px-5 text-[13px] font-medium cursor-pointer"
           >
             <CalendarPlus className="h-4 w-4" />

@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, stagger } from 'animejs';
 import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { BARBERS, LOOKBOOK, SERVICES } from '../data/studioData';
 import { gsap, prefersReducedMotion } from '../lib/motion';
-import type { LookbookItem } from '../types';
+import type { Barber, LookbookItem, ServiceItem } from '../types';
 import { MagneticWrap, SplitText } from './MotionEffects';
 
 interface LookbookSectionProps {
+  lookbook: LookbookItem[];
+  barbers: Barber[];
+  services: ServiceItem[];
   onBookLook: (serviceId: string, barberId: string) => void;
 }
 
@@ -18,13 +20,18 @@ const FILTERS: ('All' | LookbookItem['category'])[] = [
   'Architectural',
 ];
 
-export function LookbookSection({ onBookLook }: LookbookSectionProps) {
+export function LookbookSection({
+  lookbook,
+  barbers,
+  services,
+  onBookLook,
+}: LookbookSectionProps) {
   const [filter, setFilter] = useState<'All' | LookbookItem['category']>('All');
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
 
-  const items = filter === 'All' ? LOOKBOOK : LOOKBOOK.filter((i) => i.category === filter);
+  const items = filter === 'All' ? lookbook : lookbook.filter((i) => i.category === filter);
   const activeItem = activeIndex !== null ? items[activeIndex] ?? null : null;
 
   useEffect(() => {
@@ -94,10 +101,10 @@ export function LookbookSection({ onBookLook }: LookbookSectionProps) {
   }, [activeIndex, items.length]);
 
   const activeBarber = activeItem
-    ? BARBERS.find((b) => b.id === activeItem.barberId)
+    ? barbers.find((b) => b.id === activeItem.barberId)
     : undefined;
   const activeService = activeItem
-    ? SERVICES.find((s) => s.id === activeItem.serviceId)
+    ? services.find((s) => s.id === activeItem.serviceId)
     : undefined;
 
   return (
@@ -139,7 +146,7 @@ export function LookbookSection({ onBookLook }: LookbookSectionProps) {
 
         <div ref={gridRef} className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
           {items.map((item, idx) => {
-            const barber = BARBERS.find((b) => b.id === item.barberId);
+            const barber = barbers.find((b) => b.id === item.barberId);
             const colSpan =
               items.length === 4
                 ? idx === 0 || idx === 3
