@@ -73,7 +73,7 @@ export function BrandLogo({
           {name}
         </span>
         {showSub && (
-          <span className="mt-1 text-[9px] font-medium uppercase tracking-[0.26em] text-ink-muted">
+          <span className="mt-1 hidden text-[9px] font-medium uppercase tracking-[0.26em] text-ink-muted sm:block">
             Grooming Studio
           </span>
         )}

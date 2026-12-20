@@ -96,8 +96,8 @@ export function Navbar({
             : 'border-b border-transparent bg-white'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
-          <a href="#top" className="shrink-0" aria-label={`${studioName} home`}>
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-8">
+          <a href="#top" className="min-w-0 shrink-0" aria-label={`${studioName} home`}>
             <BrandLogo name={studioName} size="md" showSub />
           </a>
 
@@ -142,15 +142,17 @@ export function Navbar({
               </button>
             </MagneticWrap>
 
-            <MagneticWrap strength={0.2} className="hidden sm:inline-block">
-              <button
-                type="button"
-                onClick={onOpenBookingModal}
-                className="btn-jelly-dark inline-flex h-10 items-center justify-center rounded-full px-5 text-[13px] font-medium cursor-pointer"
-              >
-                Book a chair
-              </button>
-            </MagneticWrap>
+            <span className="hidden sm:inline-flex">
+              <MagneticWrap strength={0.2}>
+                <button
+                  type="button"
+                  onClick={onOpenBookingModal}
+                  className="btn-jelly-dark inline-flex h-10 items-center justify-center rounded-full px-5 text-[13px] font-medium whitespace-nowrap cursor-pointer"
+                >
+                  Book a chair
+                </button>
+              </MagneticWrap>
+            </span>
 
             <button
               type="button"
