@@ -151,50 +151,77 @@ export function HeroSection({
           </div>
 
           {/* Right: Full-Color 3-Photo Editorial Collage with GSAP scrub parallax */}
-          <div className="grid grid-cols-12 gap-3 sm:gap-4 lg:col-span-7">
-            <div className="hero-photo relative col-span-7 overflow-hidden rounded-2xl bg-surface">
-              <img
-                src="/images/light-hero.jpg"
-                alt="Barber finishing a clean scissor cut in natural light"
-                className="hero-parallax-main aspect-[3/4] h-[108%] w-full object-cover object-center sm:aspect-auto sm:h-[560px]"
-              />
-            </div>
-
-            <div className="col-span-5 flex flex-col gap-3 sm:gap-4">
-              <div className="hero-photo overflow-hidden rounded-2xl bg-surface">
+          <div className="min-w-0 lg:col-span-7">
+            <div className="grid grid-cols-12 gap-3 sm:gap-4">
+              <div className="hero-photo relative col-span-7 overflow-hidden rounded-2xl bg-surface">
                 <img
-                  src="/images/light-studio-interior.jpg"
-                  alt="Sunlit Mercer Street loft interior"
-                  className="hero-parallax-side aspect-[4/3] w-full object-cover sm:h-[212px] sm:aspect-auto scale-105"
+                  src="/images/light-hero.jpg"
+                  alt="Barber finishing a clean scissor cut in natural light"
+                  className="hero-parallax-main aspect-[3/4] h-full w-full object-cover object-center sm:h-[540px] sm:aspect-auto"
                 />
               </div>
 
-              <div className="hero-photo relative flex-1 overflow-hidden rounded-2xl bg-surface">
-                <img
-                  src="/images/look-fade.jpg"
-                  alt="Crisp textured crop and skin fade"
-                  className="h-full min-h-[168px] w-full object-cover object-center"
-                />
-                <button
-                  type="button"
-                  onClick={() => firstBarber && onQuickBookBarber(firstBarber.id)}
-                  className="group absolute inset-x-2 bottom-2 flex items-center justify-between gap-2 rounded-xl bg-white/95 p-2.5 text-left shadow-lg backdrop-blur-sm transition-transform hover:scale-[1.02] active:scale-[0.97] cursor-pointer sm:inset-x-3 sm:bottom-3 sm:p-3.5"
-                >
-                  <div className="min-w-0">
-                    <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-amber-warm">
-                      <Clock className="h-3 w-3 shrink-0" />
-                      Next open
-                    </p>
-                    <p className="tabular-nums-clean truncate text-[11px] font-semibold text-ink sm:text-[13px]">
-                      {firstBarber ? `${firstBarber.nextSlot} · ${firstBarber.name.split(' ')[0]}` : 'Book online'}
-                    </p>
-                  </div>
-                  <span className="btn-jelly-dark flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </span>
-                </button>
+              <div className="col-span-5 flex min-w-0 flex-col gap-3 sm:gap-4">
+                <div className="hero-photo overflow-hidden rounded-2xl bg-surface">
+                  <img
+                    src="/images/light-studio-interior.jpg"
+                    alt="Sunlit Mercer Street loft interior"
+                    className="hero-parallax-side aspect-[4/3] w-full object-cover sm:h-[212px] sm:aspect-auto"
+                  />
+                </div>
+
+                <div className="hero-photo relative flex-1 overflow-hidden rounded-2xl bg-surface">
+                  <img
+                    src="/images/look-fade.jpg"
+                    alt="Crisp textured crop and skin fade"
+                    className="aspect-[4/5] h-full w-full object-cover object-center sm:min-h-[168px] sm:aspect-auto"
+                  />
+                  {/* Floating card shown over photo on sm+ only so mobile never squishes */}
+                  <button
+                    type="button"
+                    onClick={() => firstBarber && onQuickBookBarber(firstBarber.id)}
+                    className="group absolute inset-x-3 bottom-3 hidden items-center justify-between gap-2 rounded-xl bg-white/95 p-3.5 text-left shadow-lg backdrop-blur-sm transition-transform hover:scale-[1.02] active:scale-[0.97] cursor-pointer sm:flex"
+                  >
+                    <div className="min-w-0">
+                      <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-amber-warm">
+                        <Clock className="h-3 w-3 shrink-0" />
+                        Next open
+                      </p>
+                      <p className="tabular-nums-clean truncate text-[13px] font-semibold text-ink">
+                        {firstBarber
+                          ? `${firstBarber.nextSlot} · ${firstBarber.name.split(' ')[0]}`
+                          : 'Book online'}
+                      </p>
+                    </div>
+                    <span className="btn-jelly-dark flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </button>
+                </div>
               </div>
             </div>
+
+            {/* Clean full-width mobile shortcut card below collage */}
+            <button
+              type="button"
+              onClick={() => firstBarber && onQuickBookBarber(firstBarber.id)}
+              className="mt-3 flex w-full items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-3.5 text-left active:scale-[0.99] transition-transform cursor-pointer sm:hidden"
+            >
+              <div className="min-w-0">
+                <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-amber-warm">
+                  <Clock className="h-3 w-3 shrink-0" />
+                  Next open chair
+                </p>
+                <p className="tabular-nums-clean truncate text-[13px] font-semibold text-ink">
+                  {firstBarber
+                    ? `${firstBarber.nextSlot} · ${firstBarber.name.split(' ')[0]}`
+                    : 'Book online'}
+                </p>
+              </div>
+              <span className="btn-jelly-dark flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
+            </button>
           </div>
         </div>
       </div>

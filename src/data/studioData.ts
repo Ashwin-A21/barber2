@@ -35,7 +35,7 @@ export const SERVICES: ServiceItem[] = [
     name: 'Haircut',
     category: 'Haircuts',
     durationMin: 45,
-    price: 75,
+    price: 600,
     popular: true,
     description:
       'Consultation, scissor and clipper work, hot-lather neck shave, wash, and simple dry style.',
@@ -46,7 +46,7 @@ export const SERVICES: ServiceItem[] = [
     name: 'Skin Fade',
     category: 'Haircuts',
     durationMin: 45,
-    price: 80,
+    price: 700,
     popular: true,
     description:
       'Foil zero blend into tapered sides and crown, finished with a clean hairline detail.',
@@ -57,7 +57,7 @@ export const SERVICES: ServiceItem[] = [
     name: 'Long Hair / Restyle',
     category: 'Haircuts',
     durationMin: 60,
-    price: 95,
+    price: 900,
     description:
       'Extra time for shoulder-length cuts, grow-outs, or switching to a completely new shape.',
     includes: ['Full 60-minute slot', 'Wash & condition', 'Wet and dry layering', 'Everyday styling notes'],
@@ -67,7 +67,7 @@ export const SERVICES: ServiceItem[] = [
     name: 'Buzz Cut',
     category: 'Haircuts',
     durationMin: 30,
-    price: 50,
+    price: 350,
     description:
       'Single guard or light temple taper with crisp edges around the ears and neckline.',
     includes: ['Custom guard length', 'Light temple taper', 'Neck & edge shave', 'Soothing scalp lotion'],
@@ -77,7 +77,7 @@ export const SERVICES: ServiceItem[] = [
     name: 'Beard Trim',
     category: 'Beard & Shave',
     durationMin: 30,
-    price: 45,
+    price: 350,
     popular: true,
     description:
       'Scissor shaping, cheek and neck straight-razor lines, hot towel, and beard oil.',
@@ -88,7 +88,7 @@ export const SERVICES: ServiceItem[] = [
     name: 'Hot-Towel Shave',
     category: 'Beard & Shave',
     durationMin: 45,
-    price: 70,
+    price: 500,
     description:
       'Close two-pass straight-razor shave with warm towels, sandalwood lather, and cooling balm.',
     includes: ['Pre-shave oil', 'Warm linen towels', 'Two-pass razor shave', 'Alum & calming balm'],
@@ -98,7 +98,7 @@ export const SERVICES: ServiceItem[] = [
     name: 'Express Facial',
     category: 'Rituals',
     durationMin: 35,
-    price: 65,
+    price: 750,
     description:
       'Steam cleanse, clay mask, light extraction, and daily SPF moisturizer.',
     includes: ['Warm steam cleanse', 'Charcoal clay mask', 'Quick facial massage', 'Hydrating SPF finish'],
@@ -108,7 +108,7 @@ export const SERVICES: ServiceItem[] = [
     name: 'Wash & Scalp Massage',
     category: 'Rituals',
     durationMin: 30,
-    price: 55,
+    price: 450,
     description:
       'Deep cleansing wash, steam towel wrap, and ten-minute neck and scalp massage.',
     includes: ['Deep rosemary wash', 'Warm towel wrap', 'Scalp & neck massage', 'Towel dry & tonic'],
@@ -118,21 +118,21 @@ export const SERVICES: ServiceItem[] = [
     name: 'Cut + Beard Trim',
     category: 'Packages',
     durationMin: 75,
-    price: 110,
+    price: 850,
     popular: true,
     description:
-      'Our standard haircut or fade paired with a full beard trim. Saves $10.',
-    includes: ['Haircut or skin fade', 'Full beard trim & lines', 'Hot towel finish', 'Saves $10 vs separate'],
+      'Our standard haircut or fade paired with a full beard trim. Saves ₹100.',
+    includes: ['Haircut or skin fade', 'Full beard trim & lines', 'Hot towel finish', 'Saves ₹100 vs separate'],
   },
   {
     id: 'kova-full-ritual',
     name: 'Cut + Hot-Towel Shave',
     category: 'Packages',
     durationMin: 90,
-    price: 135,
+    price: 1000,
     description:
       'Haircut paired with a full straight-razor hot-towel shave and express steam cleanse.',
-    includes: ['Haircut or fade', 'Full hot-towel shave', 'Express steam refresh', 'Saves $10 vs separate'],
+    includes: ['Haircut or fade', 'Full hot-towel shave', 'Express steam refresh', 'Saves ₹100 vs separate'],
   },
 ];
 
@@ -141,28 +141,28 @@ export const ADDONS: AddonItem[] = [
     id: 'hot-towel-massage',
     name: 'Scalp Massage',
     durationMin: 15,
-    price: 25,
+    price: 250,
     description: 'Warm towel wrap and extra time at the wash sink.',
   },
   {
     id: 'express-facial',
     name: 'Clay Mask',
     durationMin: 15,
-    price: 30,
+    price: 300,
     description: 'Quick clarifying mask with steam towel removal.',
   },
   {
     id: 'gray-blending',
     name: 'Gray Blending',
     durationMin: 15,
-    price: 35,
+    price: 350,
     description: 'Natural ammonia-free tint that softens high contrast.',
   },
   {
     id: 'precision-wax',
     name: 'Brow, Ear & Nose Wax',
     durationMin: 10,
-    price: 20,
+    price: 200,
     description: 'Fast hard-wax tidy up.',
   },
 ];

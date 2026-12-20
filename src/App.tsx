@@ -326,7 +326,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-ink">
+    <div className="min-h-screen w-full overflow-x-clip bg-white text-ink">
       <Navbar
         studioName={config.info.name}
         studioAddress={config.info.address}
@@ -337,7 +337,7 @@ export function App() {
         onOpenAdmin={openAdmin}
       />
 
-      <main>
+      <main className="w-full overflow-x-clip">
         <HeroSection
           config={config}
           onOpenBookingModal={handleOpenBookingModal}
@@ -405,7 +405,7 @@ export function App() {
                 {quickTotals.addons.length > 0 ? ` +${quickTotals.addons.length}` : ''}
               </p>
               <p className="font-display text-[16px] font-semibold text-ink">
-                <AnimatedNumber value={quickTotals.totalPrice} prefix="$" duration={360} />
+                <AnimatedNumber value={quickTotals.totalPrice} prefix="₹" duration={360} />
                 <span className="ml-1.5 font-sans text-[11px] font-normal text-ink-muted">
                   · {quickTotals.totalDuration}m
                 </span>

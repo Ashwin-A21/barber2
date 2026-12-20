@@ -396,7 +396,7 @@ export function ReservationFlow({
                         <span>
                           {addon.name}{' '}
                           <span className="tabular-nums-clean text-[12px] text-ink-muted">
-                            +${addon.price}
+                            +₹{addon.price.toLocaleString('en-IN')}
                           </span>
                         </span>
                         {active ? (

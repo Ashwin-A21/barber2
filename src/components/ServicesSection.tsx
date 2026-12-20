@@ -116,7 +116,7 @@ export function ServicesSection({
           <div
             role="tablist"
             aria-label="Filter services"
-            className="no-scrollbar flex gap-2 overflow-x-auto pb-1.5"
+            className="no-scrollbar flex w-full max-w-full gap-2 overflow-x-auto pb-1.5 sm:w-auto"
           >
             {CATEGORIES.map((category) => {
               const active = activeCategory === category;
@@ -178,7 +178,7 @@ export function ServicesSection({
 
                   <div className="flex items-center justify-between gap-4 sm:justify-end">
                     <span className="font-display tabular-nums-clean text-xl font-semibold text-ink">
-                      ${service.price}
+                      ₹{service.price.toLocaleString('en-IN')}
                     </span>
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
@@ -214,7 +214,7 @@ export function ServicesSection({
                       <div>
                         <p className="text-[13px] font-medium text-ink">{addon.name}</p>
                         <p className="tabular-nums-clean text-[12px] text-ink-muted">
-                          +${addon.price} · {addon.durationMin}m
+                          +₹{addon.price.toLocaleString('en-IN')} · {addon.durationMin}m
                         </p>
                       </div>
                       <span
@@ -249,7 +249,7 @@ export function ServicesSection({
                     </p>
                   </div>
                   <span className="tabular-nums-clean font-medium text-ink">
-                    ${chosenService.price}
+                    ₹{chosenService.price.toLocaleString('en-IN')}
                   </span>
                 </div>
               ) : (
@@ -262,7 +262,7 @@ export function ServicesSection({
                   className="flex items-start justify-between gap-3 text-[13px] text-ink-soft"
                 >
                   <span>{addon.name}</span>
-                  <span className="tabular-nums-clean">+${addon.price}</span>
+                  <span className="tabular-nums-clean">+₹{addon.price.toLocaleString('en-IN')}</span>
                 </div>
               ))}
             </div>
@@ -272,7 +272,7 @@ export function ServicesSection({
                 <span className="text-[13px] text-ink-soft">Estimated total</span>
                 <AnimatedNumber
                   value={total}
-                  prefix="$"
+                  prefix="₹"
                   className="font-display text-2xl font-semibold text-ink"
                   duration={420}
                 />

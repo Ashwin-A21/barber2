@@ -120,7 +120,7 @@ export function LookbookSection({
             </p>
           </div>
 
-          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1.5" role="tablist">
+          <div className="no-scrollbar flex w-full max-w-full gap-2 overflow-x-auto pb-1.5 sm:w-auto" role="tablist">
             {FILTERS.map((f) => {
               const active = filter === f;
               return (

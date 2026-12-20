@@ -118,10 +118,15 @@ export function AnimatedNumber({
     };
   }, [value, duration]);
 
+  const formatted =
+    decimals > 0
+      ? display.toFixed(decimals)
+      : Math.round(display).toLocaleString('en-IN');
+
   return (
     <span className={`tabular-nums-clean ${className}`}>
       {prefix}
-      {display.toFixed(decimals)}
+      {formatted}
       {suffix}
     </span>
   );

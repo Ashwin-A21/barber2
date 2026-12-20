@@ -297,7 +297,7 @@ export function AdminPanel({
       'Service',
       'Barber',
       'Duration (min)',
-      'Total ($)',
+      'Total (₹)',
       'Notes',
       'Admin Note',
     ];
@@ -537,7 +537,7 @@ export function AdminPanel({
                           title={`${d.label}: ${d.count} bookings (${formatCurrency(d.revenue)})`}
                         >
                           <span className="tabular-nums-clean text-[10px] font-medium text-ink-muted opacity-0 transition-opacity group-hover:opacity-100">
-                            ${d.revenue}
+                            {formatCurrency(d.revenue)}
                           </span>
                           <div className="flex h-30 w-full items-end rounded-lg bg-surface p-1">
                             <div
@@ -1881,7 +1881,7 @@ export function AdminPanel({
               >
                 {config.services.map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.name} (${s.price})
+                    {s.name} ({formatCurrency(s.price)})
                   </option>
                 ))}
               </select>
@@ -2006,7 +2006,7 @@ export function AdminPanel({
               >
                 {config.services.map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.name} (${s.price})
+                    {s.name} ({formatCurrency(s.price)})
                   </option>
                 ))}
               </select>
@@ -2197,7 +2197,7 @@ export function AdminPanel({
                 onChange={(e) =>
                   setEditingAddon({ ...editingAddon, price: Number(e.target.value) })
                 }
-                placeholder="Price ($)"
+                placeholder="Price (₹)"
                 className="h-10 rounded-xl border border-line bg-surface px-3 text-[13px]"
               />
               <input
