@@ -31,10 +31,10 @@ export function BrandLogo({
   const iconSvg = size === 'sm' ? 14 : size === 'lg' ? 20 : 17;
   const wordSize =
     size === 'sm'
-      ? 'text-[15px] tracking-[0.14em]'
+      ? 'text-[16px] tracking-[0.16em]'
       : size === 'lg'
-        ? 'text-[22px] tracking-[0.16em]'
-        : 'text-[17px] tracking-[0.16em]';
+        ? 'text-[24px] tracking-[0.18em]'
+        : 'text-[19px] tracking-[0.18em]';
 
   return (
     <span
@@ -68,7 +68,7 @@ export function BrandLogo({
 
       <span className="flex flex-col leading-none">
         <span
-          className={`font-brand font-bold uppercase text-ink ${wordSize}`}
+          className={`font-brand font-semibold uppercase text-ink ${wordSize}`}
         >
           {name}
         </span>

@@ -92,7 +92,7 @@ export function HeroSection({
         <div className="grid items-center gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Clean copy with word-by-word masked reveal & magnetic jelly CTAs */}
           <div className="lg:col-span-5">
-            <h1 className="font-display text-[clamp(2.2rem,5.2vw,4.35rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-ink">
+            <h1 className="font-display text-[clamp(2.25rem,5.2vw,4.4rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
               <SplitText
                 text={config.info.heroHeadline || 'Better cuts, without the barbershop chaos.'}
               />

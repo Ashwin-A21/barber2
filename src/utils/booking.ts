@@ -17,8 +17,8 @@ import type {
   StudioInfo,
 } from '../types';
 
-export const CONFIG_STORAGE_KEY = 'barber_studio_config_v2';
-export const STORAGE_KEY = 'barber_reservations_v2';
+export const CONFIG_STORAGE_KEY = 'barber_studio_config_v3';
+export const STORAGE_KEY = 'barber_reservations_v3';
 
 export function formatCurrency(amount: number): string {
   return `₹${Math.round(amount).toLocaleString('en-IN')}`;
@@ -130,7 +130,7 @@ export function getDefaultReservations(): Reservation[] {
       date: toISODate(today),
       time: '16:15',
       durationMin: 60,
-      totalPrice: 850,
+      totalPrice: 230,
       customerName: 'Samir Patel',
       customerPhone: '(212) 555-0132',
       customerEmail: 'samir@example.com',
@@ -151,7 +151,7 @@ export function getDefaultReservations(): Reservation[] {
       date: toISODate(today),
       time: '18:30',
       durationMin: 75,
-      totalPrice: 850,
+      totalPrice: 220,
       customerName: 'Noah Alvarez',
       customerPhone: '(212) 555-0167',
       customerEmail: 'noah@example.com',
@@ -172,7 +172,7 @@ export function getDefaultReservations(): Reservation[] {
       date: toISODate(today),
       time: '14:00',
       durationMin: 55,
-      totalPrice: 900,
+      totalPrice: 260,
       customerName: 'Ethan Brooks',
       customerPhone: '(212) 555-0192',
       customerEmail: 'ethan@example.com',
@@ -193,7 +193,7 @@ export function getDefaultReservations(): Reservation[] {
       date: toISODate(tomorrow),
       time: '11:30',
       durationMin: 60,
-      totalPrice: 900,
+      totalPrice: 250,
       customerName: 'Liam Chen',
       customerPhone: '(212) 555-0188',
       customerEmail: 'liam@example.com',
@@ -214,7 +214,7 @@ export function getDefaultReservations(): Reservation[] {
       date: toISODate(inTwoDays),
       time: '15:30',
       durationMin: 90,
-      totalPrice: 1000,
+      totalPrice: 220,
       customerName: 'Julian Reed',
       customerPhone: '(212) 555-0124',
       customerEmail: 'julian@example.com',
@@ -235,7 +235,7 @@ export function getDefaultReservations(): Reservation[] {
       date: toISODate(yesterday),
       time: '12:30',
       durationMin: 45,
-      totalPrice: 600,
+      totalPrice: 150,
       customerName: 'Owen Park',
       customerPhone: '(212) 555-0141',
       customerEmail: 'owen@example.com',
@@ -256,7 +256,7 @@ export function getDefaultReservations(): Reservation[] {
       date: toISODate(twoDaysAgo),
       time: '17:00',
       durationMin: 75,
-      totalPrice: 850,
+      totalPrice: 220,
       customerName: 'Rafael Silva',
       customerPhone: '(212) 555-0177',
       customerEmail: 'rafael@example.com',
