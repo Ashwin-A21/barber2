@@ -49,6 +49,7 @@ interface AdminPanelProps {
   onDeleteReservation: (id: string) => void;
   onResetDefaults: () => void;
   onExitAdmin: () => void;
+  dbConnected: boolean;
 }
 
 type AdminTab = 'overview' | 'bookings' | 'schedule' | 'services' | 'barbers' | 'settings';
@@ -79,6 +80,7 @@ export function AdminPanel({
   onDeleteReservation,
   onResetDefaults,
   onExitAdmin,
+  dbConnected,
 }: AdminPanelProps) {
   const [tab, setTab] = useState<AdminTab>('overview');
   const [statusFilter, setStatusFilter] = useState<'all' | ReservationStatus>('all');
@@ -327,10 +329,17 @@ export function AdminPanel({
             })}
           </nav>
 
-          <p className="px-3 text-[11px] leading-relaxed text-ink-muted">
-            Changes sync immediately to the live site. Saved in local storage until a database is
-            connected.
-          </p>
+          <div className="px-3 text-[11px] leading-relaxed text-ink-muted">
+            <p className="mb-1 flex items-center gap-1.5 font-medium text-ink">
+              <span
+                className={`h-2 w-2 rounded-full ${dbConnected ? 'bg-ok' : 'bg-amber-warm'}`}
+              />
+              {dbConnected ? 'Hostinger MySQL live' : 'Local storage mode'}
+            </p>
+            {dbConnected
+              ? 'All edits and bookings sync straight to your MySQL database.'
+              : 'Add Hostinger credentials to .env and run npm run server to sync live.'}
+          </div>
         </aside>
 
         {/* Main Content */}
@@ -693,7 +702,7 @@ export function AdminPanel({
                       </div>
 
                       {!h.closed && (
-                        <div className="flex items-center gap-2 text-[12px]">
+                        <div className="flex flex-wrap items-center gap-2 text-[12px]">
                           <input
                             type="time"
                             value={h.open}
@@ -1203,7 +1212,7 @@ export function AdminPanel({
           <form
             onSubmit={handleCreateWalkIn}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md space-y-4 rounded-t-3xl bg-white p-6 sm:rounded-2xl"
+            className="max-h-[90vh] w-full max-w-md space-y-4 overflow-y-auto rounded-t-3xl bg-white p-6 sm:rounded-2xl"
           >
             <div className="flex items-center justify-between">
               <h3 className="font-display text-lg font-semibold">Add walk-in / phone booking</h3>
@@ -1309,7 +1318,7 @@ export function AdminPanel({
               }));
               setEditingService(null);
             }}
-            className="w-full max-w-md space-y-3 rounded-t-3xl bg-white p-6 sm:rounded-2xl"
+            className="max-h-[90vh] w-full max-w-md space-y-3 overflow-y-auto rounded-t-3xl bg-white p-6 sm:rounded-2xl"
           >
             <div className="flex items-center justify-between">
               <h3 className="font-display text-lg font-semibold">
@@ -1480,7 +1489,7 @@ export function AdminPanel({
               }));
               setEditingBarber(null);
             }}
-            className="w-full max-w-md space-y-3 rounded-t-3xl bg-white p-6 sm:rounded-2xl"
+            className="max-h-[90vh] w-full max-w-md space-y-3 overflow-y-auto rounded-t-3xl bg-white p-6 sm:rounded-2xl"
           >
             <div className="flex items-center justify-between">
               <h3 className="font-display text-lg font-semibold">

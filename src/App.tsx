@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AdminPanel } from './components/AdminPanel';
 import { BarbersSection } from './components/BarbersSection';
 import { BookingModal } from './components/BookingModal';
@@ -8,6 +8,15 @@ import { MyBookingsDrawer } from './components/MyBookingsDrawer';
 import { Navbar } from './components/Navbar';
 import { ReviewsAndFooter } from './components/ReviewsAndFooter';
 import { ServicesSection } from './components/ServicesSection';
+import {
+  cancelReservationApi,
+  checkApiHealth,
+  deleteReservationApi,
+  fetchBootstrap,
+  pushStudioConfig,
+  saveReservationApi,
+  updateReservationStatusApi,
+} from './lib/api';
 import { initLenisScroll, setLenisPaused } from './lib/motion';
 import type {
   BookingDraft,
@@ -54,7 +63,35 @@ export function App() {
   const [adminOpen, setAdminOpen] = useState<boolean>(
     () => typeof window !== 'undefined' && window.location.hash === '#/admin',
   );
+  const [dbConnected, setDbConnected] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const configReadyForPush = useRef(false);
+
+  // Try connecting to the Hostinger MySQL API on mount; fall back smoothly to localStorage
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const health = await checkApiHealth();
+      if (cancelled || !health.ok) return;
+      try {
+        const data = await fetchBootstrap();
+        if (cancelled) return;
+        setDbConnected(true);
+        if (data.config) {
+          setConfig(data.config);
+        }
+        if (Array.isArray(data.reservations) && data.reservations.length > 0) {
+          setReservations(data.reservations);
+        }
+        configReadyForPush.current = true;
+      } catch {
+        setDbConnected(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Sync admin hash route
   useEffect(() => {
@@ -78,9 +115,17 @@ export function App() {
     setLenisPaused(modalOpen || drawerOpen || adminOpen);
   }, [modalOpen, drawerOpen, adminOpen]);
 
+  // Always cache locally & push config changes to Hostinger MySQL when connected
   useEffect(() => {
     saveStudioConfig(config);
-  }, [config]);
+    if (!dbConnected || !configReadyForPush.current) return;
+    const t = window.setTimeout(() => {
+      pushStudioConfig(config).catch(() => {
+        // Admin auth or network error; local copy remains intact
+      });
+    }, 400);
+    return () => window.clearTimeout(t);
+  }, [config, dbConnected]);
 
   useEffect(() => {
     saveReservations(reservations);
@@ -121,13 +166,18 @@ export function App() {
         }
         return [reservation, ...prev];
       });
+      if (dbConnected) {
+        saveReservationApi(reservation).catch((err) => {
+          showToast(err instanceof Error ? err.message : 'Saved locally.');
+        });
+      }
       showToast(
         reservation.status === 'confirmed'
           ? `Confirmed · ${reservation.code}`
           : `Request sent · ${reservation.code}`,
       );
     },
-    [showToast],
+    [dbConnected, showToast],
   );
 
   const handleUpdateStatus = useCallback(
@@ -137,17 +187,23 @@ export function App() {
           r.id === id ? { ...r, status, ...(adminNote ? { adminNote } : {}) } : r,
         ),
       );
+      if (dbConnected) {
+        updateReservationStatusApi(id, status, adminNote).catch(() => {});
+      }
       showToast(`Booking marked ${status}.`);
     },
-    [showToast],
+    [dbConnected, showToast],
   );
 
   const handleDeleteReservation = useCallback(
     (id: string) => {
       setReservations((prev) => prev.filter((r) => r.id !== id));
+      if (dbConnected) {
+        deleteReservationApi(id).catch(() => {});
+      }
       showToast('Booking deleted.');
     },
-    [showToast],
+    [dbConnected, showToast],
   );
 
   const handleCancelReservation = useCallback(
@@ -155,9 +211,12 @@ export function App() {
       setReservations((prev) =>
         prev.map((r) => (r.id === id ? { ...r, status: 'cancelled' } : r)),
       );
+      if (dbConnected) {
+        cancelReservationApi(id).catch(() => {});
+      }
       showToast('Booking cancelled.');
     },
-    [showToast],
+    [dbConnected, showToast],
   );
 
   const handleResetDefaults = useCallback(() => {
@@ -244,6 +303,7 @@ export function App() {
           onDeleteReservation={handleDeleteReservation}
           onResetDefaults={handleResetDefaults}
           onExitAdmin={exitAdmin}
+          dbConnected={dbConnected}
         />
         {toast && (
           <div

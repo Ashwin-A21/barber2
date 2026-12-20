@@ -28,10 +28,10 @@ interface ReservationFlowProps {
 }
 
 const STEPS = [
-  { id: 1, label: 'Service' },
-  { id: 2, label: 'Date & time' },
-  { id: 3, label: 'Details' },
-  { id: 4, label: 'Confirm' },
+  { id: 1, label: 'Service', shortLabel: 'Service' },
+  { id: 2, label: 'Date & time', shortLabel: 'Time' },
+  { id: 3, label: 'Details', shortLabel: 'Details' },
+  { id: 4, label: 'Confirm', shortLabel: 'Confirm' },
 ] as const;
 
 type FormErrors = Partial<Record<'name' | 'phone' | 'email', string>>;
@@ -322,7 +322,7 @@ export function ReservationFlow({
                 aria-selected={isActive}
                 disabled={!clickable}
                 onClick={() => clickable && setStep(s.id)}
-                className={`rounded-full px-2 py-2 text-[12px] font-medium transition-all sm:text-[13px] ${
+                className={`whitespace-nowrap rounded-full px-1.5 py-2 text-[11px] font-medium transition-all sm:px-2 sm:text-[13px] ${
                   isActive
                     ? 'bg-white text-ink shadow-xs'
                     : isCompleted
@@ -330,7 +330,8 @@ export function ReservationFlow({
                       : 'text-ink-muted/60'
                 }`}
               >
-                {s.label}
+                <span className="sm:hidden">{s.shortLabel}</span>
+                <span className="hidden sm:inline">{s.label}</span>
               </button>
             );
           })}
